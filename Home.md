@@ -1,7 +1,6 @@
-Welcome to Marvell Armada7k8k & CN913x EDK2 open source firmware support!
+### Welcome to Marvell Armada7k8k & CN913x EDK2 open source firmware support!
 
-Release **EDK2 SH 1.0**:
-========================
+#### Release **EDK2 SH 1.0**:
 
 [EDK2 SH 1.0: MacchiatoBin](https://github.com/Semihalf/edk2-platforms/wiki/MacchiatoBin-SH_1.0)
 
