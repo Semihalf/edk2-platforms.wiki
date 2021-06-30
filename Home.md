@@ -2,6 +2,6 @@
 
 #### Release **EDK2 SH 1.0**:
 
-[EDK2 SH 1.0: MacchiatoBin](https://github.com/Semihalf/edk2-platforms/wiki/MacchiatoBin-SH_1.0)
-
 [EDK2 SH 1.0: CN913x-DB](https://github.com/Semihalf/edk2-platforms/wiki/CN913xDB-SH_1.0)
+
+[EDK2 SH 1.0: MacchiatoBin](https://github.com/Semihalf/edk2-platforms/wiki/MacchiatoBin-SH_1.0)
