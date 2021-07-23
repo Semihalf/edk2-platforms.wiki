@@ -70,7 +70,9 @@ $ umount /mnt
 
 2. Insert the USB stick into board USB ports.
 
-3. Power cycle the board, to into UEFI boot manager and change boot order to boot USB stick first.
+3. Power cycle the board, to into UEFI boot manager and change boot order to boot USB stick first. UEFI SCT test should be started automatically by Grub.
+
+
 Notes:
 - Test 68 requires manual reset
 - After UEFI test are finished and board is booted into linux, run following command to start OS test:
