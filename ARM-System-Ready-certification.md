@@ -1,4 +1,4 @@
-MacchiatoBin is [System Ready ES](https://developer.arm.com/architectures/system-architectures/arm-systemready/es). Release binaries are available in a dedicated [wiki page](https://github.com/semihalf/edk2-platforms/wiki)
+Both MacchiatoBin and CN931x-DB are  [System Ready ES](https://developer.arm.com/architectures/system-architectures/arm-systemready/es). Release binaries are available in a dedicated [wiki page](https://github.com/semihalf/edk2-platforms/wiki)
 
 ## ACS binaries
 Prebuilt binaries are at:
@@ -17,9 +17,9 @@ $ sudo dd if=/path/to/luv-live-image-gpt.img of=/dev/sdX
 ```
 Note: Replace '/dev/sdX' with the handle corresponding to your USB stick.
 
-2. Macchiato board uses 16750 serial based console with baudrate 115200, so prebuilt image needs some tweaks:
+2. MacchiatoBin and CN931x-DB platforms use 16750 serial based console with baudrate 115200, so prebuilt image needs some tweaks:
 
-- mount second partiton of storage with ACC 
+- mount second partiton of storage with LUV OS 
 ```
 $ mount /dev/sdX2 /mnt
 ```
