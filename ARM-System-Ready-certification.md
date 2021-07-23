@@ -55,7 +55,7 @@ $ mv initrd.gz /mnt/initrd
 $ vi /mnt/EFI/BOOT/startup.nsh
 ```
 
-- skip test 603 of Sbsa (different irq handling for uart 16750 - needs waiver) -> add '-skip 603' to sbsa.efi parameters in sbsa startup script (line 12):
+- skip test 603 of Sbsa (the testcase misdetects UART type and executes unwanted, problematic test 604) -> add '-skip 603' to sbsa.efi parameters in sbsa startup script (line 12):
 
   "FS%j:\EFI\BOOT\sbsa\Sbsa.efi -skip 603 -f SbsaResults.log"
 ```
