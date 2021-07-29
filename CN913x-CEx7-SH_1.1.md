@@ -2,7 +2,7 @@ Release binary
 --------------
 URL: [flash-image-CEx7.bin](releases/flash-image-CEx7.bin_r20210727)
 
-md5sum: 4bb28713ea82df40eb64f8554927f795
+md5sum: b4a066a372da9beb75aab6ad1973a376
 
 Public and open source compontents' baselines:
 ----------------------------------------------
