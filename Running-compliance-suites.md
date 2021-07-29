@@ -1,7 +1,7 @@
 Both MacchiatoBin and CN931x-DB are  [System Ready ES](https://developer.arm.com/architectures/system-architectures/arm-systemready/es). Release binaries are available in a dedicated [wiki page](https://github.com/semihalf/edk2-platforms/wiki)
 
-## ACS binaries
-Prebuilt binaries are at:
+## ACS3.0 release binary
+Prebuilt binary can be downloaded from:
 
 https://github.com/ARM-software/arm-enterprise-acs/raw/release/prebuilt_images/v20.10_REL3.0/luv-live-image-gpt.img
 
@@ -17,7 +17,7 @@ $ sudo dd if=/path/to/luv-live-image-gpt.img of=/dev/sdX
 ```
 Note: Replace '/dev/sdX' with the handle corresponding to your USB stick.
 
-2. MacchiatoBin and CN931x-DB platforms use 16750 serial based console with baudrate 115200, so prebuilt image needs some tweaks:
+2. MacchiatoBin and CN931x-based platforms use 16750 UART console with a baudrate 115200, so the prebuilt ACS3.0 requires some tweaking. Note that below commands should be run with root privilege. The required steps are as follows:
 
 - mount second partiton of storage with LUV OS 
 ```
@@ -59,8 +59,7 @@ $ vi /mnt/EFI/BOOT/startup.nsh
 
   "FS%j:\EFI\BOOT\sbsa\Sbsa.efi -skip 603 -f SbsaResults.log"
 ```
-$ cd EFI/BOOT/sbsa
-$ vi sbsa.nsh
+$ vi /mnt/EFI/BOOT/sbsa/sbsa.nsh
 ```
 
 - unmount the storage
