@@ -35,27 +35,27 @@ $ vim /mnt/EFI/BOOT/grub.cfg
 ```
 $ mkdir tmp
 $ cd tmp
-$ mount /dev/sdX2 /mnt
-$ cp /mnt/initrd initrd.gz
-$ gunzip initrd.gz
+$ sudo mount /dev/sdX2 /mnt
+$ sudo cp /mnt/initrd initrd.gz
+$ sudo gunzip initrd.gz
 $ mkdir rootfs
 $ cd rootfs/
-$ cpio -idv < ../initrd
-$ vi lib/systemd/system/serial-getty@.service #change 38400 to 115200
-$ find . | cpio --create --format='newc' > ../initrd
+$ sudo cpio -idv < ../initrd
+$ sudo vim lib/systemd/system/serial-getty@.service #change 38400 to 115200
+$ sudo find . | sudo cpio --create --format='newc' > ../initrd
 $ cd ..
-$ gzip initrd
-$ mv initrd.gz /mnt/initrd
+$ sudo gzip initrd
+$ sudo mv initrd.gz /mnt/initrd
 ```
 - Add console to kernel command-line parameter in ACS startup script -> add `console=ttyS0,115200` to kernel parameters in EFI/BOOT/startup.nsh (line 32):
 
 ```
-$ vi /mnt/EFI/BOOT/startup.nsh
+$ vim /mnt/EFI/BOOT/startup.nsh
 ```
 
 - Skip test 603 of Sbsa (the testcase misdetects UART type and executes unwanted, problematic test 604) -> add '-l 3 -skip 603' to sbsa.efi parameters in sbsa startup script (line 12) `FS%j:\EFI\BOOT\sbsa\Sbsa.efi -l 3 -skip 603 -f SbsaResults.log`:
 ```
-$ vi /mnt/EFI/BOOT/sbsa/sbsa.nsh
+$ vim /mnt/EFI/BOOT/sbsa/sbsa.nsh
 ```
 
 - Unmount the storage:
@@ -68,17 +68,25 @@ $ umount /mnt
 
 2. Power cycle the board, to into UEFI boot manager and change boot order to boot USB stick first. UEFI SCT test should be started automatically by Grub.
 
-
 Notes:
 - Test 68 requires manual reset
-- After UEFI test are finished and board is booted into linux, run following command to start OS test:
+- After UEFI test are finished and board is booted into linux, run following commands to start OS tests:
+```
+$ fwts -r stdout -q --sbbr
+```
 ```
 $ insmod /lib/modules/4.18.0-luv/extra/sbsa_acs.ko 
-$ sbsa
+$ sbsa -l 3
 ```
-3. Results can be found on first partition of test storage
+```
+$ insmod /lib/modules/4.18.0-luv/extra/sdei_acs.ko
+$ sdei
+```
+
+3. UEFI results can be found on first partition of test storage:
 ```
 $ mount /dev/sdX2 /mnt
 $ ls /mnt
 SCT_RUN  sbsa_results  sdei_results
 ```
+4. Linux tests' output must be captured manually.
