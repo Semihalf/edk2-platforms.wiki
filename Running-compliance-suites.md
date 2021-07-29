@@ -9,7 +9,7 @@ Source code can be found at:
 
  https://github.com/ARM-software/arm-enterprise-acs.git
 
-## Certification procedure
+## Image preparation
 
 1. Burn the LUV OS bootable image to a USB stick:
 ```
@@ -19,20 +19,18 @@ Note: Replace '/dev/sdX' with the handle corresponding to your USB stick.
 
 2. MacchiatoBin and CN931x-based platforms use 16750 UART console with a baudrate 115200, so the prebuilt ACS3.0 requires some tweaking. Note that below commands should be run with root privilege. The required steps are as follows:
 
-- mount second partiton of storage with LUV OS 
+- Mount second partiton of storage with LUV OS:
 ```
 $ mount /dev/sdX2 /mnt
 ```
 
-- modify grub.cfg to use serial console with 115200 baudrate -> add 'console=ttyS0,115200' to EFI/BOOT/grub.cfg:
-
- "linux /Image console=ttyS0,115200 systemd.log_target=null [...]"
+- Modify grub.cfg to use serial console with 115200 baudrate -> add `console=ttyS0,115200` to EFI/BOOT/grub.cfg `linux /Image console=ttyS0,115200 systemd.log_target=null [...]`:
 
 ```
 $ vim /mnt/EFI/BOOT/grub.cfg
 ```
 
-- modify baudrate of serial terminal to 115200 -> change 38400 to 115200 in initrd lib/systemd/system/serial-getty@.service file
+- modify baudrate of serial terminal to 115200 -> change 38400 to 115200 in initrd lib/systemd/system/serial-getty@.service file:
 
 ```
 $ mkdir tmp
@@ -49,27 +47,26 @@ $ cd ..
 $ gzip initrd
 $ mv initrd.gz /mnt/initrd
 ```
-- add console to kernel command-line parameter in ACS startup script -> add 'console=ttyS0,115200' to kernel parameters in EFI/BOOT/startup.nsh (line 32)
+- Add console to kernel command-line parameter in ACS startup script -> add `console=ttyS0,115200` to kernel parameters in EFI/BOOT/startup.nsh (line 32):
 
 ```
 $ vi /mnt/EFI/BOOT/startup.nsh
 ```
 
-- skip test 603 of Sbsa (the testcase misdetects UART type and executes unwanted, problematic test 604) -> add '-skip 603' to sbsa.efi parameters in sbsa startup script (line 12):
-
-  "FS%j:\EFI\BOOT\sbsa\Sbsa.efi -skip 603 -f SbsaResults.log"
+- Skip test 603 of Sbsa (the testcase misdetects UART type and executes unwanted, problematic test 604) -> add '-l 3 -skip 603' to sbsa.efi parameters in sbsa startup script (line 12) `FS%j:\EFI\BOOT\sbsa\Sbsa.efi -l 3 -skip 603 -f SbsaResults.log`:
 ```
 $ vi /mnt/EFI/BOOT/sbsa/sbsa.nsh
 ```
 
-- unmount the storage
+- Unmount the storage:
 ```
 $ umount /mnt
 ```
+## Testing procedure
 
-2. Insert the USB stick into board USB ports.
+1. Insert the USB stick into board USB ports.
 
-3. Power cycle the board, to into UEFI boot manager and change boot order to boot USB stick first. UEFI SCT test should be started automatically by Grub.
+2. Power cycle the board, to into UEFI boot manager and change boot order to boot USB stick first. UEFI SCT test should be started automatically by Grub.
 
 
 Notes:
@@ -79,7 +76,7 @@ Notes:
 $ insmod /lib/modules/4.18.0-luv/extra/sbsa_acs.ko 
 $ sbsa
 ```
-4. Results can be found on first partition of test storage
+3. Results can be found on first partition of test storage
 ```
 $ mount /dev/sdX2 /mnt
 $ ls /mnt
