@@ -1,5 +1,5 @@
-Experimental build r20211112
-----------------------------
+r20211112
+---------
 URL: [flash-image-a8k-mcbin.bin](builds/flash-image-a8k-mcbin.bin_exp_r20211112)
 
 md5sum: 186660529e1f8b0de699b83a9e40c666  
@@ -16,7 +16,7 @@ Extra features:
 * Extra device configuration menu added for disabling ECAM workaround
   (MacchiatoBin only) - useful for booting FreeBSD (it implements the
   necessary quirk for ACPI) or when using endpoints that are capable of
-  proper CFG0 filtering. 
+  proper CFG0 filtering.
 
 Public and open source compontents' baselines:
 ----------------------------------------------
