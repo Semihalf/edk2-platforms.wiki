@@ -13,3 +13,7 @@
 #### Instructions:
 
 [Running ACS3.0](https://github.com/Semihalf/edk2-platforms/wiki/Running-compliance-suites)
+
+#### Experimental builds:
+
+[Experimental](https://github.com/Semihalf/edk2-platforms/wiki/Experimental_builds)
