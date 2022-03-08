@@ -12,6 +12,10 @@
 
 #### Instructions:
 
+[Build instructions](https://github.com/Semihalf/edk2-platforms/wiki/Build_firmware)
+
+[Burning firmware](https://github.com/Semihalf/edk2-platforms/wiki/Burning_firmware)
+
 [Running ACS3.0](https://github.com/Semihalf/edk2-platforms/wiki/Running-compliance-suites)
 
 #### Experimental:
