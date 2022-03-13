@@ -53,21 +53,21 @@ Please follow instructions from "Obtaining source code" and "Manual building" fr
 
 ## Build EDKII image:
 
-1. Use below build command in '${WORKSPACE}/edk2' directory:
+1. Use below build command in '${WORKSPACE}' directory:
 
-   MacchiatoBin:
+   **MacchiatoBin:**
 
    ```
    $ build -a AARCH64 -t GCC5 -b RELEASE -D INCLUDE_TFTP_COMMAND -D X64EMU_ENABLE -p Platform/SolidRun/Armada80x0McBin/Armada80x0McBin.dsc
    ```
 
-   Marvell CN913x Development Board:
+   **Marvell CN913x Development Board:**
 
    ```
-   $ build -a AARCH64 -t GCC5 -b RELEASE -D CN9132 -D INCLUDE_TFTP_COMMAND -D CAPSULE_ENABLE -p Platform/Marvell/Cn913xDb/Cn913xDbA.dsc
+   $ build -a AARCH64 -t GCC5 -b RELEASE -D CN9132 -D INCLUDE_TFTP_COMMAND -D CAPSULE_ENABLE -D X64EMU_ENABLE -p Platform/Marvell/Cn913xDb/Cn913xDbA.dsc
    ```
 
-   CN913x CEx7 Evaluation Board
+   **CN913x CEx7 Evaluation Board:**
    ```
    $ build -a AARCH64 -t GCC5 -b RELEASE -D INCLUDE_TFTP_COMMAND -D CAPSULE_ENABLE -D X64EMU_ENABLE -p Platform/SolidRun/Cn913xCEx7Eval/Cn913xCEx7Eval.dsc
    ```
@@ -79,18 +79,18 @@ Please follow instructions from "Obtaining source code" and "Manual building" fr
 
 1. Set BL33 variable to path to EDK II output binary:
    
-   MacchiatoBin:
+   **MacchiatoBin:**
 
    ```
    $ export BL33=${WORKSPACE}/Build/Armada80x0McBin-AARCH64/RELEASE_GCC5/FV/ARMADA_EFI.fd
    ```
 
-   Marvell CN913x Development Board:
+   **Marvell CN913x Development Board:**
    ```
    $ export BL33=${WORKSPACE}/Build/Cn9132DbA-AARCH64/RELEASE_GCC5/FV/ARMADA_EFI.fd
    ```
 
-   CN913x CEx7 Evaluation Board:
+   **CN913x CEx7 Evaluation Board:**
 
    ```
    $ export BL33=${WORKSPACE}/Build/Cn913xCEx7Eval-AARCH64/RELEASE_GCC5/FV/ARMADA_EFI.fd
