@@ -130,5 +130,5 @@ Please follow instructions from [Obtaining source code](https://github.com/tiano
 
    ```
 
-The firmware image `flash-image.bin` can be found in `build/<PLAT>/release/` directory, where PLAT is the platform name from make command.
+The firmware image `flash-image.bin` can be found in `build/<PLAT>/release/` directory, where PLAT is the platform name from make command. The file is ready for updating in board's boot device (SPI/SD/MMC) - see [howto](https://github.com/Semihalf/edk2-platforms/wiki/Burning_firmware). 
 
