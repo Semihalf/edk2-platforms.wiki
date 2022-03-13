@@ -36,7 +36,7 @@ Please follow instructions from [SolidRun documentation](https://github.com/Soli
    
    ```
 
-1. `fupdate` is a custom command for updating raw firmware image (i.e. flash-image.bin binary) in a boot media of choice. SPI, MMC or SD storage devices are available. They can be listed as below:
+1. `fupdate` is a custom command for updating raw firmware image (i.e. flash-image.bin binary) in a boot media of choice. SPI, MMC or SD storage devices are supported. Available media can be listed as below:
 
    ```
    Shell> fupdate list
