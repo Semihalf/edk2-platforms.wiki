@@ -53,7 +53,7 @@ Please follow instructions from [Obtaining source code](https://github.com/tiano
 
 ## Build EDKII image:
 
-1. Use below build command in '${WORKSPACE}' directory:
+Use below build command in '${WORKSPACE}' directory:
 
    **MacchiatoBin:**
 
@@ -71,9 +71,12 @@ Please follow instructions from [Obtaining source code](https://github.com/tiano
    ```
    $ build -a AARCH64 -t GCC5 -b RELEASE -D INCLUDE_TFTP_COMMAND -D CAPSULE_ENABLE -D X64EMU_ENABLE -p Platform/SolidRun/Cn913xCEx7Eval/Cn913xCEx7Eval.dsc
    ```
+---
+**NOTE**
 
-   Note: '-D INCLUDE_TFTP_COMMAND' is optional
-   
+'-D INCLUDE_TFTP_COMMAND' is optional.
+
+---
 
 ## Build the final firmware image:
 
