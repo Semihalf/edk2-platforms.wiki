@@ -56,4 +56,4 @@ Please follow instructions from [SolidRun documentation](https://github.com/Soli
 
 ## Capsule update
 
-The standard, generic signed capsule update is fully supported in the upstream EDK2 code base. For more details, please refer to [official materials](https://edk2-docs.gitbook.io/understanding-the-uefi-secure-boot-chain/secure_boot_chain_in_uefi/signed-capsule-update).
+The standard, generic signed capsule update is fully supported in the upstream EDK2 code base of Marvell SoC's. For more details, please refer to [official materials](https://edk2-docs.gitbook.io/understanding-the-uefi-secure-boot-chain/secure_boot_chain_in_uefi/signed-capsule-update).
