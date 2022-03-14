@@ -85,7 +85,6 @@ Use below build command in '${WORKSPACE}' directory:
 1. Set BL33 variable to path to EDK II output binary:
    
    **MacchiatoBin:**
-
    ```
    $ export BL33=${WORKSPACE}/Build/Armada80x0McBin-AARCH64/RELEASE_GCC5/FV/ARMADA_EFI.fd
    ```
@@ -117,22 +116,19 @@ Use below build command in '${WORKSPACE}' directory:
    $ cd ${WORKSPACE}/trusted-firmware-a/
    ```
 
-   MacchiatoBin:
+   **MacchiatoBin:**
    ```
    $ make LOG_LEVEL=20 MV_DDR_PATH=${WORKSPACE}/mv-ddr-marvell PLAT=a80x0_mcbin all fip mrvl_flash
    ```
    
-   Marvell CN913x Development Board:
-      ```
+   **Marvell CN913x Development Board:**
+   ```
    $ make LOG_LEVEL=20 MV_DDR_PATH=${WORKSPACE}/mv-ddr-marvell CP_NUM=3 PLAT=t9130 all fip mrvl_flash
-
    ```
 
-   CN913x CEx7 Evaluation Board:
-
+   **CN913x CEx7 Evaluation Board:**
    ```
    $ make LOG_LEVEL=20 MV_DDR_PATH=${WORKSPACE}/mv-ddr-marvell CP_NUM=3 PLAT=t9130_cex7_eval all fip mrvl_flash
-
    ```
 
 The firmware image `flash-image.bin` can be found in `build/<PLAT>/release/` directory, where PLAT is the platform name from make command. The file is ready for updating in board's boot device (SPI/SD/MMC) - see [howto](https://github.com/Semihalf/edk2-platforms/wiki/Burning_firmware). 
